@@ -32,6 +32,11 @@ projects/           - Individual project pages (one per property); each ends wit
   riu-mexico.html
   ramons-village.html
   four-seasons.html
+journey.html        - Western Loop road trip follow-along page (map, stop cards, stop panel with gallery and social embeds); not in nav yet
+js/journey.js       - Journey page: map, stop list, panel, justified gallery, lightbox, Instagram/TikTok/YouTube embeds
+journey/stops.json  - Public journey data, written only by scripts/publish-journey.js
+assets/journey/     - us-states-10m.json map outline (us-atlas)
+scripts/publish-journey.js - Publishes stops at least 7 days old from the gitignored `Journey content/` folder, strips EXIF
 css/style.css       - All styles (single file)
 js/main.js          - Shared JS (nav toggle, scroll animations, hero slideshow, gallery layout, lightbox)
 js/portfolio.js     - Portfolio page: desktop hover background effect; mobile image strip assignment
@@ -134,6 +139,11 @@ Project gallery pages use a JS-driven row-based justified layout:
 - Collects images after gallery layout builds, so it works with the row-based layout system
 - CSS classes: `.lightbox`, `.lightbox__img`, `.lightbox__close`, `.lightbox__nav`, `.lightbox__nav--prev/--next`
 - Body scroll is locked while lightbox is open
+
+## Journey Page Privacy
+- The public site must never show where we are now or where we're going next. Only `npm run journey` writes `journey/stops.json`, and it publishes a stop only once its end date is 7+ days past.
+- Never commit `Journey content/` or hand-edit future stops into `journey/stops.json`.
+- Photos for the journey go through the publish script so EXIF (GPS, capture time) is stripped.
 
 ## Conventions
 - BEM-style CSS class naming (e.g., `hero__title`, `nav__links`, `stats__card`)

@@ -50,6 +50,56 @@ npm run optimize
 
 This generates full-size (2400px) and thumbnail (1200px) versions into `assets/images/`.
 
+## Journey Page (journey.html)
+
+A follow-along page for the Western Loop road trip (April to July 2027). It is not linked from the nav yet.
+
+- **Map:** lower-48 outline from `assets/journey/us-states-10m.json` (us-atlas, ISC license), drawn with d3-geo and topojson-client from jsDelivr. The route line runs only through published stops.
+- **Stops:** cards, newest first. Each opens a panel with dates, a note, a justified photo gallery with its own lightbox (all screen sizes), a link to the full-resolution album, and Instagram, TikTok and YouTube embeds. Each stop has a shareable `#slug` link.
+- **Data:** `journey/stops.json`, written only by the publish script. It starts empty, which shows a "we set off in April" message.
+
+### Privacy: posts run a week behind
+
+The public site never holds where we are now or where we're going. `scripts/publish-journey.js` publishes a stop only once its end date is at least 7 days in the past (`delayDays` in the source file), and it refuses to write anything newer. Photos are re-encoded without EXIF, so camera GPS and capture times are stripped. Coordinates are rounded to about 1 km. Post to social media on the same delay.
+
+### Publishing an update
+
+1. Put the private source in `Journey content/` (gitignored, never pushed):
+   - `Journey content/stops.json`: every stop, including future ones
+   - `Journey content/<slug>/`: that stop's photos, any size
+2. Run `npm run journey` (add `-- --today 2027-05-01` to test a date).
+3. Check `journey/stops.json` and `assets/images/journey/`, then commit and push.
+
+Source format:
+
+```json
+{
+  "delayDays": 7,
+  "stops": [
+    {
+      "slug": "big-bend",
+      "name": "Big Bend",
+      "region": "Texas",
+      "start": "2027-04-04",
+      "end": "2027-04-09",
+      "lat": 29.33,
+      "lon": -103.4,
+      "note": "A short line about the stop.",
+      "album": "https://link-to-full-resolution-album",
+      "cover": "4R5A1234.jpg",
+      "photos": { "4R5A1234.jpg": "Descriptive alt text for this frame" },
+      "posts": [
+        { "type": "instagram", "url": "https://www.instagram.com/p/..." },
+        { "type": "tiktok", "url": "https://www.tiktok.com/@francisbondmedia/video/..." },
+        { "type": "youtube", "url": "https://youtu.be/..." }
+      ]
+    }
+  ]
+}
+```
+
+Photos publish as `assets/images/journey/<slug>/NN-full.jpg` (2400px) and `NN-thumb.jpg` (1200px), numbered in filename order, with a `manifest.json` like the project galleries.
+
 ## Booking & Sharing
 
 - **Booking link:** Google Calendar appointment page (`https://calendar.app.google/JHwbpExEV4CYzfRPA`, 20-min discovery calls) linked from the homepage CTA ("Book a Call"), the contact page, and a CTA section at the bottom of every project page. If the link changes, search the repo for `calendar.app.google` and replace.
